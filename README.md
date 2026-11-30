@@ -5,7 +5,7 @@
 
 <!-- Typing Animation -->
 <a href="https://github.com/shfylqlby">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1200&color=00D9FF&center=true&vCenter=true&random=false&width=720&lines=%24+ping+shfylqlby.dev+%E2%9C%93+Reply+received!;MikroTik+RouterOS+%7C+WAN+Management+%7C+Scripting;Building+QCNET+ISP+%F0%9F%8C%90+Pekalongan%2C+Indonesia;Automating+networks+via+Scripts+%26+WhatsApp+API+%F0%9F%A4%96" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1200&color=00D9FF&center=true&vCenter=true&random=false&width=720&lines=%24+ping+shofiyulqalby.my.id+%E2%9C%93+Reply+received!;MikroTik+RouterOS+%7C+WAN+Management+%7C+Scripting;Building+QCNET+ISP+%F0%9F%8C%90+Pekalongan%2C+Indonesia;Automating+networks+via+Scripts+%26+WhatsApp+API+%F0%9F%A4%96" alt="Typing SVG"/>
 </a>
 
 <br/><br/>
@@ -34,7 +34,7 @@ Halo! Saya **Qalby** — Network Engineer dari **Pekalongan, Indonesia** 🇮�
 -  Mengelola infrastruktur **Proxmox VE**, Linux server, dan layanan web production
 -  Berpengalaman setup **RT/RW Net**, jaringan kantor, hingga ISP mikro skala lokal
 -  Suka membangun tools yang membuat manajemen jaringan lebih efisien & otomatis
--  Website: **[shofiyulqalby.dev](https://shofiyulqalby.dev)**
+-  Website: **[shofiyulqalby.my.id](https://shofiyulqalby.my.id)**
 
 ---
 
@@ -77,37 +77,18 @@ Halo! Saya **Qalby** — Network Engineer dari **Pekalongan, Indonesia** 🇮�
 
 ---
 
----
-
-## Featured Projects
-
-<div align="center">
-
-<!-- Jika vercel utama down, disarankan untuk deploy ke vercel pribadi agar tidak terkena rate limit -->
-<a href="https://github.com/shfylqlby/mikrotik">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=shfylqlby&repo=mikrotik&theme=dracula&border_color=00D9FF&icon_color=00D9FF&title_color=00D9FF&desc_color=a0aec0&bg_color=1a1a2e" alt="MikroTik Project"/>
-</a>
-&nbsp;
-<a href="https://github.com/shfylqlby/landing-page-internet-positif">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=shfylqlby&repo=landing-page-internet-positif&theme=dracula&border_color=00D9FF&icon_color=00D9FF&title_color=00D9FF&desc_color=a0aec0&bg_color=1a1a2e" alt="Internet Positif Project"/>
-</a>
-
-</div>
-
----
-
 ## 📊 GitHub Statistics
 
 <div align="center">
 
-<!-- Menambahkan tag alt agar jika error tidak merusak layout & bungkus dengan div flex jika perlu -->
-<img src="https://github-readme-stats.vercel.app/api?username=shfylqlby&show_icons=true&theme=dracula&locale=id&border_color=00D9FF&icon_color=00D9FF&title_color=00D9FF&count_private=true&rank_icon=github" height="165" alt="GitHub Stats"/>
+<!-- Kartu dibuat ulang tiap hari oleh .github/workflows/profile-cards.yml -->
+<img src="./assets/stats.svg" height="165" alt="GitHub Stats"/>
 &nbsp;
 <img src="https://streak-stats.demolab.com?user=shfylqlby&theme=dracula&border=00D9FF&ring=00D9FF&fire=ff6b6b&currStreakLabel=00D9FF&sideLabels=00D9FF" height="165" alt="GitHub Streak"/>
 
 <br/><br/>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=shfylqlby&layout=compact&theme=dracula&border_color=00D9FF&title_color=00D9FF&locale=id" height="140" alt="Top Languages"/>
+<img src="./assets/top-langs.svg" height="140" alt="Top Languages"/>
 
 </div>
 
@@ -116,8 +97,7 @@ Halo! Saya **Qalby** — Network Engineer dari **Pekalongan, Indonesia** 🇮�
 ## 🏆 GitHub Trophies
 
 <div align="center">
-  <!-- Menambahkan fallback jika trophy error -->
-  <img src="https://github-profile-trophy.vercel.app/?username=shfylqlby&theme=dracula&no-frame=true&margin-w=8&row=1&column=7" width="100%" alt="GitHub Trophies"/>
+  <img src="./assets/trophy.svg" width="100%" alt="GitHub Trophies"/>
 </div>
 
 ---
@@ -125,7 +105,7 @@ Halo! Saya **Qalby** — Network Engineer dari **Pekalongan, Indonesia** 🇮�
 ## 📈 Contribution Activity
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=shfylqlby&theme=dracula&bg_color=1a1a2e&color=00D9FF&line=00D9FF&point=ff6b6b&area=true&hide_border=true" width="100%"/>
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=shfylqlby&theme=dracula&bg_color=1a1a2e&color=00D9FF&line=00D9FF&point=ff6b6b&area=true&hide_border=true" width="100%" alt="Contribution Activity"/>
 </div>
 
 ---
@@ -134,8 +114,8 @@ Halo! Saya **Qalby** — Network Engineer dari **Pekalongan, Indonesia** 🇮�
 
 <div align="center">
 
-  <a href="https://shofiyulqalby.dev" target="_blank">
-    <img src="https://img.shields.io/badge/Website-shofiyulqalby.dev-00b894?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website"/>
+  <a href="https://shofiyulqalby.my.id" target="_blank">
+    <img src="https://img.shields.io/badge/Website-shofiyulqalby.my.id-00b894?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website"/>
   </a>
   &nbsp;
   <a href="https://qcnetwork.net" target="_blank">

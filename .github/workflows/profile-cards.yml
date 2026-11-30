@@ -1,0 +1,48 @@
+# Generates the README stat cards inside this repo so they never depend on
+# public Vercel instances (which hit rate limits or get disabled).
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # daily, 07:00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=dracula&locale=id&border_color=00D9FF&icon_color=00D9FF&title_color=00D9FF&count_private=true&rank_icon=github
+          path: assets/stats.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=dracula&border_color=00D9FF&title_color=00D9FF&locale=id
+          path: assets/top-langs.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Trophy card
+        uses: soulteary/github-profile-trophy-action@v1
+        with:
+          options: username=${{ github.repository_owner }}&theme=dracula&no-frame=true&margin-w=8&row=1&column=7
+          path: assets/trophy.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          git commit -m "chore: update profile cards" || exit 0
+          git push
