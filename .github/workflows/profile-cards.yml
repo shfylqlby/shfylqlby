@@ -44,7 +44,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&theme=dracula&border_color=00D9FF&title_color=00D9FF&locale=id
+          options: username=${{ github.repository_owner }}&layout=compact&theme=dracula&border_color=00D9FF&title_color=00D9FF&locale=id&custom_title=Bahasa%20Teratas
           path: assets/top-langs.svg
           token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
