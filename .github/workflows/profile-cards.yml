@@ -6,17 +6,32 @@ on:
   schedule:
     - cron: "0 0 * * *" # daily, 07:00 WIB
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-cards.yml"
+      - "scripts/trophy.py"
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
 jobs:
   cards:
     runs-on: ubuntu-latest
+    env:
+      # Optional personal access token (secret PROFILE_STATS_TOKEN) for private
+      # contributions and the official trophy card. Without it every card still
+      # renders from public data using the built-in GITHUB_TOKEN.
+      HAS_PAT: ${{ secrets.PROFILE_STATS_TOKEN != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Stats card
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
@@ -25,6 +40,7 @@ jobs:
           token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Top languages card
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
@@ -32,17 +48,38 @@ jobs:
           path: assets/top-langs.svg
           token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Trophy card
+      # The official trophy card queries owned repositories including private ones,
+      # which the built-in GITHUB_TOKEN may not read ("Resource not accessible by
+      # integration"), so it only runs when a personal token is configured.
+      - name: Trophy card (official, needs PROFILE_STATS_TOKEN)
+        id: trophy_official
+        if: env.HAS_PAT == 'true'
+        continue-on-error: true
         uses: soulteary/github-profile-trophy-action@v1
         with:
           options: username=${{ github.repository_owner }}&theme=dracula&no-frame=true&margin-w=8&row=1&column=7
           path: assets/trophy.svg
-          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
+
+      - name: Trophy card (public data fallback)
+        if: env.HAS_PAT != 'true' || steps.trophy_official.outcome != 'success'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/trophy.py "${{ github.repository_owner }}" assets/trophy.svg
+
+      - name: Check cards
+        run: |
+          for f in assets/stats.svg assets/top-langs.svg assets/trophy.svg; do
+            if [ -s "$f" ] && grep -q "<svg" "$f"; then echo "ok   $f"; else echo "::warning::$f was not generated"; fi
+          done
 
       - name: Commit cards
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/*.svg
-          git commit -m "chore: update profile cards" || exit 0
+          git add assets/*.svg 2>/dev/null || true
+          git diff --cached --quiet && { echo "no card changes"; exit 0; }
+          git commit -m "chore: update profile cards"
           git push
